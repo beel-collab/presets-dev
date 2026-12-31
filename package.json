@@ -1,0 +1,44 @@
+{
+  "name": "presets",
+  "private": true,
+  "description": "React components, blocks and screens for people and their AI agents.",
+  "license": "MIT",
+  "homepage": "https://presets.dev",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "lint": "eslint",
+    "types": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "registry": "shadcn build"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.10.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "next": "16.5.3",
+    "next-themes": "^0.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwind-merge": "^3.7.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "axe-core": "^4.14.1",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "jsdom": "^31.3.0",
+    "shadcn": "^4.24.1",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  }
+}

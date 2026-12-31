@@ -1,0 +1,20 @@
+{
+  "name": "presets-dev-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lets AI agents find and use the components, blocks and screens of presets.dev.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/beel-collab/presets-dev.git",
+    "directory": "mcp"
+  },
+  "type": "module",
+  "bin": "./index.js",
+  "files": [
+    "*.js"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
+}

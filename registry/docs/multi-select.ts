@@ -1,0 +1,70 @@
+import type { ComponentDocs } from "./types";
+
+export const multiSelect: ComponentDocs = {
+  name: "multi-select",
+  whenToUse: [
+    "Choosing several things from a list that people can search, such as reviewers or countries.",
+    "Labels and other things that people find on your server, or create when they are not there yet.",
+  ],
+  whenNotToUse: [
+    "Up to about five options that fit on the page. Use checkboxes.",
+    "Free words that are not saved as a list. Use a tag input.",
+    "Only one choice. Use a select or a combobox.",
+    "Filtering a list by a few things. Use a chip group.",
+  ],
+  examples: [
+    { title: "Basic", file: "examples/multi-select/basic.tsx" },
+    { title: "Labels with create new", description: "It asks a server while people type, and offers to create a label that is not there.", file: "examples/multi-select/create.tsx" },
+    { title: "With icons", file: "examples/multi-select/icons.tsx" },
+    { title: "Required in a form", file: "examples/multi-select/form.tsx" },
+  ],
+  parts: [
+    {
+      name: "MultiSelect",
+      props: [
+        { name: "items", type: "{ value, label, icon?, description?, disabled? }[]", description: "All options. With search: the ones before typing." },
+        { name: "search", type: "(text, signal) => Promise<item[]>", description: "Asks your server while people type, and returns the options that match." },
+        { name: "minLetters", type: "number", default: "1", description: "With search: how many letters it takes to ask. With 0 it also asks when the list opens." },
+        { name: "onCreate", type: "(name) => item or Promise<item>", description: "Adds “Create …” when no option has the typed name. Save it and return the new item. It is chosen then." },
+        { name: "defaultValue", type: "string[]", default: "[]", description: "The values chosen first." },
+        { name: "value", type: "string[]", description: "The chosen values, when you control them." },
+        { name: "onValueChange", type: "(value: string[]) => void", description: "Called with all chosen values, in the order people chose them." },
+        { name: "placeholder", type: "string", default: '"Choose"', description: "Shown while nothing is chosen." },
+        { name: "searchPlaceholder", type: "string", default: '"Search"', description: "Shown in the search. It also names it." },
+        { name: "empty", type: "ReactNode", default: '"No matches."', description: "Shown when nothing matches the search." },
+        { name: "hint", type: "ReactNode", default: '"Type to search."', description: "With search: shown before typing when there are no items." },
+        { name: "required", type: "boolean", default: "false", description: "At least one must be chosen to submit the form." },
+        { name: "name", type: "string", description: "The form field name. A Field's name works too." },
+        { name: "disabled", type: "boolean", default: "false", description: "Blocks the whole field." },
+        { name: "readOnly", type: "boolean", default: "false", description: "People can look, but not change it." },
+      ],
+    },
+  ],
+  keyboard: [
+    { keys: "Enter, Space or Down arrow", action: "Opens the list and moves to the search." },
+    { keys: "Up / Down arrow", action: "Moves between options." },
+    { keys: "Enter", action: "Chooses the highlighted option, or takes it away. Also for “Create …” and “Try again”. While a search runs, it only works on an option that has the typed text in it." },
+    { keys: "Tab", action: "In the list: moves to “Select all” and “Clear”." },
+    { keys: "Backspace", action: "On the closed field: selects the last chip. Press it again to remove it. In an empty search: removes the last chosen one." },
+    { keys: "Left / Right arrow", action: "On the closed field: moves between the chips." },
+    { keys: "Esc", action: "Closes the list and goes back to the field." },
+  ],
+  accessibility: [
+    "The closed field reads out the first three choices and how many more there are.",
+    "With search, what is going on is read out once, after a short pause: searching, how many results, or what went wrong.",
+    "How many are chosen is announced after “Select all” and “Clear”.",
+    "When a chip is removed, the focus moves to the next one, or back to the field.",
+  ],
+  aiNotes: [
+    "value is an array of item values, not of items.",
+    "A form gets one entry for each value, so read them with formData.getAll(name). onFormSubmit of Form gives an array.",
+    "Name it with a FieldLabel inside a Field, or with an aria-label.",
+    "The field stays one line high. Do not make it wrap. In lists with more than eight options, the chosen ones are first when it opens.",
+    "“Select all” only takes what the search shows. It leaves out disabled options. A disabled option that is chosen stays chosen, also after Clear.",
+    "All items are in the page while it is open. For thousands of options, use search to ask your server.",
+    "With search, put the options that are chosen at the start in items, so their names show. It remembers the names of the ones people choose later.",
+    "search waits for a pause in typing, stops old requests and ignores late answers. Do not add your own debounce. Pass the signal to fetch, and throw when response.ok is false.",
+    "When search or onCreate throws new Error(\"...\"), people see that message in the list. Other errors, such as a failed fetch, show a general one.",
+  ],
+  related: ["combobox", "tag-input", "checkbox", "chip-group"],
+};

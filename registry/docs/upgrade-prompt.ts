@@ -1,0 +1,78 @@
+import type { ComponentDocs } from "./types";
+
+export const upgradePrompt: ComponentDocs = {
+  name: "upgrade-prompt",
+  whenToUse: [
+    "People press something their plan does not have, or reach a limit. Use the dialog.",
+    "A part of a page comes with a bigger plan. Use the card, in the place where that part will be.",
+  ],
+  whenNotToUse: [
+    "Choosing between all plans, or going to a smaller one. Use plan comparison.",
+    "Paying for one more person on the same plan. Use the seat manager.",
+    "Asking for money when a trial ends. Use the trial banner.",
+    "A page that sells the plan to people who are not customers yet. Use pricing.",
+  ],
+  examples: [
+    { title: "A limit was reached", description: "Press Not now, and it becomes one line.", file: "examples/upgrade-prompt/card.tsx" },
+    {
+      title: "In an app",
+      description: "Press Add a workspace to see the dialog. Upgrade there or in the card, and go on where you were.",
+      file: "examples/upgrade-prompt/basic.tsx",
+    },
+  ],
+  parts: [
+    {
+      name: "UpgradePrompt",
+      description: "A card in the page. With open it is a dialog. Both show the same.",
+      props: [
+        { name: "name", type: "string", description: "What people wanted, such as \"Agent cost\". It is in the line that stays after Not now." },
+        { name: "title", type: "string", description: "What they can do after the upgrade." },
+        { name: "text", type: "string", description: "Why they see this, in one or two short sentences." },
+        { name: "limit", type: "UpgradeLimit", description: "The limit they reached: { label, used, max, next? }. A bar shows it, next to the room the bigger plan adds. Leave next out when that plan has no limit." },
+        { name: "gets", type: "string[]", description: "Three or four things the bigger plan has. The one they wanted comes first." },
+        { name: "plans", type: "Plan[]", description: "The smallest first, with an id, a name, and a price for a month and a year, without tax. The same as in plan comparison." },
+        { name: "current", type: "CurrentPlan", description: "The plan of today, how often it is paid, and the first and last day of the time that is paid." },
+        { name: "to", type: "string", description: "The id of the plan that has it." },
+        { name: "people", type: "number", description: "How many people the plan is paid for. The prices count for each of them. Leave it out when one price is for everyone." },
+        { name: "today", type: "string", description: 'The day of today, such as "2026-12-23". It decides how much of the old plan is left.' },
+        { name: "taxRate", type: "number", description: "In hundredths of a percent, so 19% is 1900." },
+        { name: "card", type: "string", description: "The last four digits of the card that is charged. Without it, the card is not named." },
+        { name: "billingHref", type: "string", description: "Where people use another card after a payment failed." },
+        { name: "askName", type: "string", description: "The person who can change the plan, for people who may not. It hides the price and asks that person." },
+        { name: "onUpgrade", type: "(upgrade: Upgrade) => Promise<unknown>", description: "Charges and changes the plan, with the plan, the number of people and the amount of today. Throw an error when it did not work." },
+        { name: "onAsk", type: "() => Promise<unknown>", description: "Sends the question to the person in askName. Throw an error when it did not work. Without it, there is no button to ask." },
+        { name: "unlocked", type: "boolean", default: "false", description: "The plan already has it, so only the children show." },
+        { name: "children", type: "ReactNode", description: "The locked part of the page. It takes the place of the card after the upgrade." },
+        { name: "defaultSmall", type: "boolean", default: "false", description: "Starts as one line, for people who pressed Not now before." },
+        { name: "onSmallChange", type: "(small: boolean) => void", description: "Called when people make the card small, or show it again. Save it here." },
+        { name: "open", type: "boolean", description: "Pass true or false to get the dialog." },
+        { name: "onOpenChange", type: "(open: boolean) => void", description: "Called when people close the dialog." },
+        { name: "goOnLabel", type: "string", default: '"Go on"', description: "The button after the upgrade. Say what it does, such as \"Add the workspace\"." },
+        { name: "onGoOn", type: "() => void", description: "Called when the dialog is closed with that button. Do what people wanted, and put the focus there." },
+        { name: "returnFocus", type: "RefObject<HTMLElement | null>", description: "The button that opened the dialog. It gets the focus back." },
+        { name: "currency", type: "string", default: '"USD"', description: "Three letters. It also decides how many decimals there are." },
+        { name: "locale", type: "string", default: '"en-US"', description: "The language for money and dates." },
+      ],
+    },
+  ],
+  keyboard: [
+    { keys: "Tab", action: "Moves through how the price adds up, the upgrade and Not now." },
+    { keys: "Escape", action: "Closes the dialog. While a payment is on its way, it stays open until there is an answer." },
+  ],
+  accessibility: [
+    "After the upgrade, the focus goes to the message that says what was paid. In the dialog, the button to go on is next.",
+    "After Not now in the card, the focus goes to the button that shows it again. In the dialog, it goes back to returnFocus.",
+    "A payment that did not work is read out as an alert.",
+  ],
+  aiNotes: [
+    "onUpgrade has to charge the card and change the plan on your server. The block says what was paid only after it is done.",
+    "Work out today on your server. The amounts depend on today, current and people.",
+    "Keep the block on the page until the upgrade is done, also when the plan in your app changes. For the card, pass unlocked and put the locked part in children, instead of swapping the block for it.",
+    "Resolve onUpgrade only when your server has the new plan. If a webhook changes the plan, wait for it, or people go on and hit the same limit again.",
+    "The amount is worked out in getUpgrade in upgrade-prompt-sums.ts, with the same rule as plan comparison: the unused days of the old plan are taken off. From a free plan, a whole month or year starts today. Check the amount on your server.",
+    "Plans have to go from small to big, and to has to be bigger than the plan of today.",
+    "Pass limit only for things people count, such as workspaces or exports. For a thing their plan does not have, leave it out.",
+    "Never load the locked data and only cover it. Check the plan on the server.",
+  ],
+  related: ["plan-comparison", "seat-manager", "trial-banner", "billing-overview", "pricing"],
+};

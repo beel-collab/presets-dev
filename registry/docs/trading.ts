@@ -1,0 +1,60 @@
+import type { ComponentDocs } from "./types";
+
+export const trading: ComponentDocs = {
+  name: "trading",
+  whenToUse: ["The main page of an app where people buy and sell shares or something else with a price that moves, one order at a time."],
+  whenNotToUse: [
+    "Only looking at numbers over time. Use the area chart or analytics.",
+    "Buying things from a shop. Use the checkout.",
+    "Professional trading with order books and many charts at once. This page is for people who trade now and then.",
+  ],
+  examples: [{ title: "Trading", file: "examples/trading/basic.tsx" }],
+  parts: [
+    {
+      name: "Trading",
+      description: "The whole page.",
+      props: [
+        { name: "companies", type: "Company[]", description: "Leave it out while you load. What can be traded, with one price for each day of a year and one for every ten minutes of five days. With open, high and low there are candles too, and with volume bars below them." },
+        { name: "company", type: "string", description: "The name of your app, at the top." },
+        { name: "logo", type: "ReactNode", description: "Your logo, an svg or img. Without it, the name shows in words." },
+        { name: "watched", type: "string[]", default: "[]", description: "The symbols people follow at the start." },
+        { name: "onWatchedChange", type: "(watched: string[]) => Promise<unknown>", description: "Saves the symbols people follow. Throw an error when it did not work. Without it, the Follow button is not there." },
+        { name: "account", type: "Account", description: "Money, positions and waiting orders. Leave it out while you load. It is read once, when it is there." },
+        { name: "prices", type: "Record<string, number>", description: "Newer prices in whole cents, by symbol. The page shows them as soon as they change." },
+        { name: "loading", type: "boolean", description: "Shows gray shapes, also when companies or account is missing." },
+        { name: "onRetry", type: "() => void", description: "Shows a message that loading failed, with a button that calls this." },
+        { name: "server", type: "TradingServer", description: "How to send and cancel an order. Throw an error when one fails." },
+        { name: "defaultShares", type: "number", description: "How many shares a new order starts with. Without it, the field is empty." },
+        { name: "defaultLook", type: "\"line\" | \"candles\"", default: "\"line\"", description: "What the price chart shows first. People can switch when every moment has open, high and low." },
+        { name: "isSample", type: "boolean", default: "false", description: "Says on the page that the prices are made up and nothing is connected to a market." },
+      ],
+    },
+    { name: "TradingChart", description: "The price over time as a line or candles, with lines for what people paid and for their orders." },
+    { name: "TradingTicket", description: "Writes an order, shows it again to check, and then sends it." },
+    { name: "fill", description: "Works out the account after an order. In trading-math.ts with the other sums, without React." },
+  ],
+  keyboard: [
+    { keys: "Up / Down arrow, Home, End", action: "Go through the companies. With enough room, the chart follows." },
+    { keys: "Left / Right arrow", action: "In the chart, they go through the time and read out the price, or all four prices of a candle." },
+    { keys: "Up / Down arrow", action: "On the line of the order, they change its price. Page Up and Page Down take ten steps." },
+    { keys: "Enter", action: "In the order, it goes on to the check. It never sends the order from there." },
+  ],
+  accessibility: [
+    "Up is green and down is red, and both have an arrow, a sign and a word for screen readers, so color is never the only sign.",
+    "The line of the order is a slider with the price as its value. The same price can be typed in the order.",
+    "Every step of an order takes the focus to its title or first field, and problems are announced.",
+    "On phones, the order opens in a drawer from the two buttons at the bottom.",
+  ],
+  aiNotes: [
+    "It is not connected to a market. server.send and server.cancel have to talk to your broker. Real trading needs a broker and its rules.",
+    "Show it as the whole page, from a client component, since server holds functions. It already has a <main> and an h1. Put one <Toaster /> in the root layout, since undo is in the toasts.",
+    "For live prices, pass `prices` and change it when your feed does. Pass isSample as long as the prices are not real, so nobody takes them for real ones.",
+    "Everything people own or have orders for has to be in companies. What is missing there shows with the price they paid, and cannot be opened.",
+    "In days and minutes, price is the price at the end of that time. Give open, high and low to all moments of a company or to none.",
+    "All money is in whole cents and all shares are whole. The sums on the page are a help. Your server has to check the money and the shares again.",
+    "An order keeps its id when it is sent again after an error. Your server has to ignore an id that it already has, and answer with what happened to that order. People cannot go back and write a new one until there is an answer. That is lost on a reload, so keep the id until the server has answered.",
+    "Waiting orders do not go through by themselves when `prices` changes. When your broker reports one, call `fill` from trading-math.ts on the account in useTrading.",
+    "Times are the time at the market. Write them without a time zone, such as “2026-12-21T15:40”.",
+  ],
+  related: ["candlestick-chart", "area-chart", "sparkline", "analytics", "dashboard", "checkout"],
+};
