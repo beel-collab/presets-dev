@@ -2,8 +2,6 @@
 
 Lets an AI agent find, read and install the components, blocks and screens of [presets.dev](https://presets.dev) while it works in your project. It works with Claude Code, Cursor, VS Code, Codex and every other program that speaks MCP over stdio.
 
-**It is not published on npm yet.** The `npx` commands below do not work until it is. To try it from a copy of this repository, see [Try it now](#try-it-now).
-
 ## Tools
 
 | Tool | What the agent gets |
@@ -16,17 +14,9 @@ Lets an AI agent find, read and install the components, blocks and screens of [p
 
 The server only reads public files of the website. It writes no files, runs no commands and sends nothing about your project. The agent runs the install command itself, like any other command.
 
-## Try it now
+## Set it up
 
-You need Node.js 20 or newer. There is nothing to install. Use the full path to `mcp/index.js` in your copy of this repository:
-
-```bash
-claude mcp add presets -- node /path/to/presets/mcp/index.js
-```
-
-In another program, use `node` as the command and the path as its only argument.
-
-## Set it up, once it is published
+You need Node.js 20 or newer.
 
 Claude Code:
 
@@ -80,20 +70,19 @@ It also takes `cursor`, `vscode`, `codex` and `opencode`. It needs a `components
 | `search.js` | How a question finds a piece, and other words for things |
 | `library.js` | Reads the website, and keeps each file for ten minutes |
 
-There are no dependencies. Set `PRESETS_URL` to read from another address, such as a build on your computer. The text page of each piece is only there after `npm run build`, not in `npm run dev`:
+There are no dependencies, so it also runs from a copy of this repository:
 
 ```bash
-PRESETS_URL=http://localhost:8787 node mcp/index.js
+claude mcp add presets -- node /path/to/presets-dev/mcp/index.js
+```
+
+Set `PRESETS_URL` to read from another address, such as a build on your computer. The text page of each piece is only there after `npm run build`, not in `npm run dev`:
+
+```bash
+PRESETS_URL=http://localhost:3000 node mcp/index.js
 ```
 
 It speaks the versions 2024-11-05 to 2025-11-25 of the protocol, which start with `initialize`, and 2026-07-28, where every request names its version.
-
-## Publish it
-
-1. Check that the name `presets-dev-mcp` is free on npm, or pick another one in `package.json`, in this file and in `src/lib/mcp.ts`.
-2. Take `"private": true` out of `package.json`, and run `npm publish` in this folder.
-3. Set `published` to `true` in `src/lib/mcp.ts`, so the website stops saying that it is coming soon.
-4. Take the note at the top of this file out.
 
 ## License
 

@@ -1,16 +1,29 @@
 {
   "name": "presets-dev-mcp",
   "version": "0.1.0",
-  "private": true,
   "description": "Lets AI agents find and use the components, blocks and screens of presets.dev.",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "react",
+    "components",
+    "ui",
+    "tailwindcss",
+    "shadcn",
+    "ai-agents"
+  ],
   "license": "MIT",
+  "homepage": "https://presets.dev/docs/mcp",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/beel-collab/presets-dev.git",
     "directory": "mcp"
   },
+  "bugs": "https://github.com/beel-collab/presets-dev/issues",
   "type": "module",
-  "bin": "./index.js",
+  "bin": {
+    "presets-dev-mcp": "index.js"
+  },
   "files": [
     "*.js"
   ],
